@@ -1,0 +1,11 @@
+# build output
+bin/
+obj/
+*.user
+.vs/
+
+# local app builds / release outputs (published as release assets, not in the repository)
+dist/
+dist-v*/
+installer/publish*/
+installer/Output/
