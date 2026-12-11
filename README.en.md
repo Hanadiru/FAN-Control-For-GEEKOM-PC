@@ -74,6 +74,31 @@ You can check that a downloaded file has not been tampered with in PowerShell (u
 Get-FileHash .\GeekomFanControl-2.1.0-setup.exe -Algorithm SHA256
 ```
 
+## First-time setup (choosing the I/O port)
+
+The app talks to the EC through the port chosen under "I/O port" in the Settings tab. Before you start using it, check that the right port for your PC is selected.
+
+1. Start the app with administrator rights.
+2. Press ∨ at the bottom right of the standard widget to open the details, then choose the "Settings" tab
+   (with the compact widget: menu (…) → "Open settings").
+3. Use ‹ › next to "I/O port" to choose the port that matches your PC.
+
+   | Choice | For |
+   |---|---|
+   | `0x662 / 0x666  AMD` | **GEEKOM A9 Mega (default)** and other PCs with an AMD CPU |
+   | `0x62 / 0x66  Intel` | The usual port on PCs with an Intel CPU |
+   | `0x68 / 0x6C` | A fallback for PCs that answer on neither of the above |
+
+4. Press "Reconnect".
+5. When the fan speeds and the temperature appear, you are done. The chosen port is saved and used from then on.
+   If it says "The EC is not responding (…). Check the I/O port in Settings.", go back to step 3, choose another port and press "Reconnect" again.
+
+<img src="docs/images/settings-en.png" width="380" alt="I/O port in the Settings tab (the top row)">
+
+> On the GEEKOM A9 Mega the default (`0x662 / 0x666  AMD`) works as is.
+> No other model has been tested. If no port answers, or the values shown are clearly wrong, do not use the app on that model
+> (see "Tested hardware").
+
 ## Privacy
 
 - The app makes **no network connections at all**. It collects no usage data and sends nothing anywhere.
@@ -103,7 +128,7 @@ Shows fan speeds, the temperature and the mode buttons. Press ∨ at the bottom 
 | Where | What |
 |---|---|
 | Curve / Custom tab (left image) | Edit the temperature curve (drag the points), choose the sensor the curve follows, set each fan in Custom |
-| Settings tab (right image) | Hysteresis, temperature averaging, emergency 100% temperature, widget (standard / compact), theme, language (日本語 / English), background transparency, start at sign-in, activity log, etc. |
+| Settings tab (right image) | I/O port (see "First-time setup"), hysteresis, temperature averaging, emergency 100% temperature, widget (standard / compact), theme, language (日本語 / English), background transparency, start at sign-in, activity log, etc. |
 | × button | Hides the app to the tray (it keeps running) |
 | Tray icon | Left-click: show / hide. Right-click: menu (mode, settings, exit) |
 | Start at sign-in | Because it starts the app with administrator rights, it cannot be turned on for an exe in a folder non-administrators can write to (Downloads, the desktop, etc.) |
